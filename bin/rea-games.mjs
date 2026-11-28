@@ -39,11 +39,18 @@ async function main() {
       }
       if (rest[i].startsWith("-")) {
         console.error(`rea-games: unknown option "${rest[i]}"`);
-        process.exit(2);
+        process.exitCode = 2;
+        return;
       }
     }
   }
-  if (cmd === "list") { let hadError = false;
+  if (cmd === "list") {
+    if (rest.length > 0) {
+      console.error(`rea-games: list takes no arguments, got: ${rest.join(" ")}`);
+      process.exitCode = 2;
+      return;
+    }
+    let hadError = false;
     for (const g of listGames(root)) try {
       const { dir, meta } = loadGame(root, g);
       const cd = path.join(dir, "cases");
@@ -57,7 +64,13 @@ async function main() {
   if (cmd === "new") {
     if (!rest[0]) {
       console.error("usage: rea-games new <game>   (lowercase letters, digits and dashes)");
-      process.exit(2);
+      process.exitCode = 2;
+      return;
+    }
+    if (rest.length > 1) {
+      console.error(`rea-games: new takes one game, got: ${rest.join(" ")}`);
+      process.exitCode = 2;
+      return;
     }
     console.log("created", scaffold(root, rest[0]));
     return;
@@ -65,11 +78,13 @@ async function main() {
   if (cmd === "record") {
     if (!rest[0] || rest[0] === "all") {
       console.error(`usage: rea-games record <game>   (games: ${listGames(root).join(", ")})`);
-      process.exit(2);
+      process.exitCode = 2;
+      return;
     }
     if (rest.length > 1) {
       console.error(`rea-games: record takes one game, got: ${rest.join(" ")}`);
-      process.exit(2);
+      process.exitCode = 2;
+      return;
     }
     const g = rest[0];
     const { dir, meta } = loadGame(root, g);
@@ -83,7 +98,8 @@ async function main() {
   if (cmd === "pack") {
     if (rest.length > 1) {
       console.error(`rea-games: pack takes one game (or all), got: ${rest.join(" ")}`);
-      process.exit(2);
+      process.exitCode = 2;
+      return;
     }
     let hadError = false;
     for (const g of rest[0] === "all" || !rest[0] ? listGames(root) : [rest[0]]) {
@@ -111,13 +127,15 @@ async function main() {
     }
     if (positional.length > 1) {
       console.error(`rea-games: verify takes one game (or all), got: ${positional.join(" ")}`);
-      process.exit(2);
+      process.exitCode = 2;
+      return;
     }
     const game = positional[0] || "all";
     if (portMissing) {
       const known = game !== "all" && listGames(root).includes(game) ? loadGame(root, game).meta.ports : null;
       console.error(`--port needs a value${known ? ` (${game} has: ${Object.keys(known).join(", ")})` : ""}`);
-      process.exit(2);
+      process.exitCode = 2;
+      return;
     }
     const names = game === "all" ? listGames(root) : [game];
     const results = verifyGames(root, names, portName, console.log, { skipMissing: game === "all" });
