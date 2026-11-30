@@ -120,6 +120,17 @@ OK button; a real Enter clicks that button on key down (closing the message) and
 `KeyboardEvent` sent with `dispatchEvent` closed the message only. Record with real key presses (Playwright's
 `page.keyboard`) when the page has focusable buttons or links, so focus and default actions are part of the recording.
 
+**A `let best` in the 2048 page would have hidden the best-score box.** The page writes the score with bare
+`best.textContent = s.best`, relying on the browser's implicit global for `<b id="best">`. Declaring `let best`
+to hold the saved score, as the Blocks, Dino and Bird pages do, shadows that global in the module, so the
+assignment throws in strict mode and the box never updates. When a page already uses an element id as a bare
+name, keep a persisted value in a differently named variable (`storedBest` here), or look the element up by id.
+
+**A failed best-score write must stay retryable, and a stale tab must not overwrite a higher score.** The
+2048 page used to advance its cached best before writing it, so a failed `setItem` was never retried, and it
+wrote its own best without looking at what another tab had saved. Re-read the persisted value before writing,
+write only `max(persisted, best)`, and advance the cache only after the write succeeds.
+
 **A canvas that never takes focus cannot be played with a keyboard.** Mines' board was a `<canvas>` with no
 `tabindex` and no `keydown` listener, so a keyboard user could pick a difficulty and then do nothing. Give the board
 `tabindex="0"`, draw a focus cursor only while the board has focus, and send the same `{ type: "click", button, x, y }`
