@@ -31,8 +31,8 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-555" alt="MIT license">
-  <img src="https://img.shields.io/badge/games-9-2563EB" alt="9 games">
-  <img src="https://img.shields.io/badge/recorded%20inputs-806%2C152-E2862A" alt="806,152 recorded inputs">
+  <img src="https://img.shields.io/badge/games-10-2563EB" alt="10 games">
+  <img src="https://img.shields.io/badge/recorded%20inputs-850%2C252-E2862A" alt="850,252 recorded inputs">
   <img src="https://img.shields.io/badge/runs%20in-Claude%20Code%20·%20Codex-6E40C9" alt="Runs in Claude Code and Codex">
 </p>
 
@@ -58,6 +58,7 @@ Each is written from a behavior spec (`GAME.md`), draws its own art, and passes 
 | Mines (mine-finding grid) | [Joeynoh/HTML5-Minesweeper](https://github.com/Joeynoh/HTML5-Minesweeper), MIT | [play it](https://erkamyaman.github.io/rea-games/play/mines.html) | 14 cases, 628 inputs: web port |
 | Cruel Mines (mines decided as you play) | [pwmarcz/kaboom](https://github.com/pwmarcz/kaboom), MIT | [play it](https://erkamyaman.github.io/rea-games/play/cruel-mines.html) | 14 cases, 3,163 inputs: web port; the SAT solver's layout choice comes from the recording ([why](games/cruel-mines/GAME.md#which-layout-the-solver-returns)) |
 | Snake | [patorjk/JavaScript-Snake](https://github.com/patorjk/JavaScript-Snake), MIT | [play it](https://erkamyaman.github.io/rea-games/play/snake.html) | 21 cases, 134,800 inputs: web port |
+| Rocks (space rocks) | [dmcinnes/HTML5-Asteroids](https://github.com/dmcinnes/HTML5-Asteroids), MIT | [play it](https://erkamyaman.github.io/rea-games/play/rocks.html) | 12 cases, 44,100 inputs: web port |
 
 ## How it works
 
@@ -95,6 +96,7 @@ summary
   dino / bevy          => 29/29 cases identical, 63000 inputs, 63029 recorded states
   mines / web          => 14/14 cases identical, 628 inputs, 642 recorded states
   paddles / web        => 19/19 cases identical, 198300 inputs, 198319 recorded states
+  rocks / web          => 12/12 cases identical, 44100 inputs, 44112 recorded states
   snake / web          => 21/21 cases identical, 134800 inputs, 134821 recorded states
 ```
 
